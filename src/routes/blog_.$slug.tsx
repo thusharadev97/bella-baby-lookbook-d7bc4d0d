@@ -1,3 +1,5 @@
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { AdContainer } from "@/components/AdContainer";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { PortableText, type PortableTextComponents } from "@portabletext/react";
 import { PageShell } from "@/components/PageShell";
@@ -65,7 +67,7 @@ export const Route = createFileRoute("/blog_/$slug")({
           type: "application/ld+json",
           children: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "Article",
+            "@type": "BlogPosting",
             headline: post.title,
             description,
             image: loaderData.hero,
@@ -233,11 +235,15 @@ function BlogArticlePage() {
   return (
     <PageShell>
       <article className="mx-auto max-w-3xl px-6 pb-24 pt-36 text-[var(--color-ink)] md:pt-44">
+        <header>
+        <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Blog", to: "/blog" }, { label: post.title }]} />
         <div className="eyebrow">{post.category ?? "Editorial"}</div>
         <h1 className="mt-6 font-display text-4xl leading-[1.06] md:text-6xl">{post.title}</h1>
         {post.excerpt && (
           <p className="mt-6 text-lg leading-relaxed text-[var(--color-ink)]/70">{post.excerpt}</p>
         )}
+        </header>
+        <AdContainer variant="header" slot="1000000001" className="mt-10" />
 
         <FadeIn>
           <div className="mt-10 flex items-center gap-4 border-y border-[var(--color-ink)]/10 py-5">

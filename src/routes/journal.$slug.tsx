@@ -1,3 +1,4 @@
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { PageShell } from "@/components/PageShell";
 import { FadeIn } from "@/components/FadeIn";
@@ -27,7 +28,7 @@ export const Route = createFileRoute("/journal/$slug")({
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
-          "@type": "Article",
+          "@type": "BlogPosting",
           headline: post.title,
           description: article.metaDescription,
           image: [post.image],
@@ -118,12 +119,7 @@ function JournalArticle() {
       {/* Hero */}
       <article>
         <header className="mx-auto max-w-[1400px] px-6 pt-32 md:px-10 md:pt-40">
-          <Link
-            to="/"
-            className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.28em] text-[var(--color-taupe)] transition-colors hover:text-[var(--color-ink)]"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" /> The Journal
-          </Link>
+          <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Lookbook", to: "/lookbook" }, { label: post.title }]} />
           <div className="mt-10 flex flex-wrap items-center gap-3 text-[10px] uppercase tracking-[0.28em] text-[var(--color-taupe)]">
             <span>{post.category}</span>
             <span className="h-px w-8 bg-[var(--color-taupe)]/50" />
