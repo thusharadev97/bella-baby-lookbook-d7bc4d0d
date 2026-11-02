@@ -4,7 +4,7 @@ import { Instagram, Linkedin, Facebook } from "lucide-react";
 export function SiteFooter() {
   return (
     <footer className="mt-32 border-t border-[var(--color-ink)]/10 bg-[var(--color-cream)]">
-      <div className="mx-auto grid max-w-[1400px] gap-14 px-6 py-20 md:grid-cols-3 md:px-10">
+      <div className="mx-auto grid max-w-[1400px] gap-12 px-6 py-20 sm:grid-cols-2 md:px-10 lg:grid-cols-4">
         <div>
           <div className="font-display text-3xl text-[var(--color-ink)]">
             Bella <span className="italic text-[var(--color-taupe)]">&amp;</span> Baby
@@ -26,19 +26,28 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div>
+        <nav aria-label="Site categories">
           <div className="eyebrow">Explore</div>
           <ul className="mt-5 space-y-3 text-sm text-[var(--color-ink)]/80">
-            <li><Link to="/about" className="hover:text-[var(--color-ink)]">About</Link></li>
+            <li><Link to="/" className="hover:text-[var(--color-ink)]">Home</Link></li>
+            <li><Link to="/magazine" className="hover:text-[var(--color-ink)]">Magazine</Link></li>
+            <li><Link to="/blog" className="hover:text-[var(--color-ink)]">Blog</Link></li>
             <li><Link to="/trends" className="hover:text-[var(--color-ink)]">Trends</Link></li>
             <li><Link to="/lookbook" className="hover:text-[var(--color-ink)]">Lookbook</Link></li>
-            <li><Link to="/contributor" className="hover:text-[var(--color-ink)]">Become a Contributor</Link></li>
-            <li><Link to="/contact" className="hover:text-[var(--color-ink)]">Contact</Link></li>
+            <li><Link to="/write-for-us" className="hover:text-[var(--color-ink)]">Write for Us</Link></li>
+          </ul>
+        </nav>
+
+        <nav aria-label="Legal and company">
+          <div className="eyebrow">Company &amp; Legal</div>
+          <ul className="mt-5 space-y-3 text-sm text-[var(--color-ink)]/80">
+            <li><Link to="/about" className="hover:text-[var(--color-ink)]">About Us</Link></li>
+            <li><Link to="/contact" className="hover:text-[var(--color-ink)]">Contact Us</Link></li>
             <li><Link to="/privacy" className="hover:text-[var(--color-ink)]">Privacy Policy</Link></li>
             <li><Link to="/terms" className="hover:text-[var(--color-ink)]">Terms of Service</Link></li>
             <li><Link to="/disclaimer" className="hover:text-[var(--color-ink)]">Disclaimer</Link></li>
           </ul>
-        </div>
+        </nav>
 
         <div>
           <div className="eyebrow">Headquarters</div>

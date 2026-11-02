@@ -1,3 +1,5 @@
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { AdContainer } from "@/components/AdContainer";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { PageShell } from "@/components/PageShell";
 import { FadeIn } from "@/components/FadeIn";
@@ -49,7 +51,7 @@ export const Route = createFileRoute("/editorial/$slug")({
           type: "application/ld+json",
           children: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "Article",
+            "@type": "BlogPosting",
             headline: fullTitle,
             description: a.description,
             author: {
@@ -175,6 +177,8 @@ function EditorialSlugPage() {
   return (
     <PageShell>
       <article className="mx-auto max-w-3xl px-6 pb-24 pt-40 text-[var(--color-ink)] md:px-0">
+        <header>
+        <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Magazine", to: "/magazine" }, { label: a.title }]} />
         <div className="eyebrow">{a.eyebrow}</div>
         <h1 className="mt-6 font-display text-4xl leading-[1.06] md:text-6xl">
           {a.title}{" "}
@@ -183,6 +187,8 @@ function EditorialSlugPage() {
           )}
         </h1>
         <p className="mt-6 text-lg leading-relaxed text-[var(--color-ink)]/70">{a.lede}</p>
+        </header>
+        <AdContainer variant="header" slot="1000000001" className="mt-10" />
 
         <FadeIn>
           <div className="mt-10 flex items-center gap-4 border-y border-[var(--color-ink)]/10 py-5">
