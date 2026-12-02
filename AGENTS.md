@@ -11,3 +11,4 @@
 
 - Keep AdSense placement markup in shared ad components; initialize only visible, nonzero-width slots to avoid hidden desktop placements failing on mobile.
 - Load the AdSense script once into the document head after hydration; Google auto ads otherwise mutate server-rendered markup before React attaches.
+- Record new database changes in the managed Drizzle migration journal; it tracks applied changes without replaying legacy migrations.

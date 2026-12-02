@@ -103,7 +103,7 @@ export const saveSubmission = createServerFn({ method: "POST" })
       body: data.body,
       cover_image_url: data.coverImageUrl ? data.coverImageUrl : null,
       keywords: data.keywords ?? null,
-      backlinks: data.backlinks as unknown as Json,
+      backlinks: data.backlinks as unknown as NonNullable<Json>,
       word_count: wordCount,
       status,
       updated_at: new Date().toISOString(),
