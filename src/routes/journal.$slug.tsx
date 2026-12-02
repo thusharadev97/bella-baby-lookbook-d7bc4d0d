@@ -1,4 +1,5 @@
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { DesktopAdSidebar } from "@/components/DesktopAdSidebar";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { PageShell } from "@/components/PageShell";
 import { FadeIn } from "@/components/FadeIn";
@@ -163,8 +164,8 @@ function JournalArticle() {
         </FadeIn>
 
         {/* Body */}
-        <div className="mx-auto mt-20 grid max-w-[1200px] gap-16 px-6 pb-20 md:grid-cols-12 md:px-10">
-          <div className="md:col-span-8 md:col-start-3">
+        <div className="mx-auto mt-20 grid max-w-[1200px] gap-16 px-6 pb-20 md:grid-cols-12 md:px-10 xl:grid-cols-[minmax(0,1fr)_300px]">
+          <div className="min-w-0 md:col-span-8 md:col-start-3 xl:col-span-1 xl:col-start-1">
             {/* Table of Contents */}
             <FadeIn>
               <nav
@@ -343,6 +344,7 @@ function JournalArticle() {
               ))}
             </div>
           </div>
+          <DesktopAdSidebar />
         </div>
 
         {/* Prev / Next */}

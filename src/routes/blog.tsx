@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell } from "@/components/PageShell";
+import { DesktopAdSidebar } from "@/components/DesktopAdSidebar";
 import { FadeIn } from "@/components/FadeIn";
 import { imageUrl } from "@/integrations/sanity/client";
 import {
@@ -97,7 +98,8 @@ function BlogIndexPage() {
             live in the studio.
           </p>
         ) : (
-          <>
+          <div className="grid gap-10 xl:grid-cols-[minmax(0,1fr)_300px]">
+            <div className="min-w-0">
             {lead && (
               <FadeIn>
                 <Link
@@ -177,7 +179,11 @@ function BlogIndexPage() {
                 ))}
               </div>
             )}
-          </>
+            </div>
+            <div className="hidden pt-16 xl:block">
+              <DesktopAdSidebar />
+            </div>
+          </div>
         )}
       </div>
     </PageShell>

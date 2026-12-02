@@ -7,7 +7,6 @@ export const MIN_WORDS_FOR_ADS = 1200;
 type Props = {
   /** Word count of the publisher content on the page hosting this slot. */
   wordCount: number;
-  slot: string;
   /** Reserved height prevents layout shift while the ad fills. */
   height?: number;
   label?: string;
@@ -16,22 +15,30 @@ type Props = {
 
 export function AdSenseSlot({
   wordCount,
-  slot,
   height = 280,
   label = "Advertisement",
   className = "",
 }: Props) {
   const ref = useRef<HTMLModElement>(null);
+  const requested = useRef(false);
   const eligible = wordCount >= MIN_WORDS_FOR_ADS;
 
   useEffect(() => {
-    if (!eligible || !ref.current) return;
-    if (ref.current.getAttribute("data-adsbygoogle-status")) return;
-    try {
-      ((window as unknown as { adsbygoogle?: unknown[] }).adsbygoogle ||= []).push({});
-    } catch {
-      /* ad blocker or script not loaded — fail silently */
-    }
+    const element = ref.current;
+    if (!eligible || !element) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry?.isIntersecting || element.clientWidth === 0 || requested.current) return;
+      if (element.getAttribute("data-adsbygoogle-status")) return;
+      requested.current = true;
+      try {
+        ((window as unknown as { adsbygoogle?: unknown[] }).adsbygoogle ||= []).push({});
+      } catch {
+        /* ad blocker or script not loaded — fail silently */
+      }
+      observer.disconnect();
+    });
+    observer.observe(element);
+    return () => observer.disconnect();
   }, [eligible]);
 
   if (!eligible) return null;
@@ -47,7 +54,6 @@ export function AdSenseSlot({
           className="adsbygoogle"
           style={{ display: "block", minHeight: height }}
           data-ad-client={PUBLISHER_ID}
-          data-ad-slot={slot}
           data-ad-format="auto"
           data-full-width-responsive="true"
         />

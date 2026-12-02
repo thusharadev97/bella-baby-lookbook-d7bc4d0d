@@ -13,25 +13,33 @@ const SIZES: Record<Variant, string> = {
 
 export function AdContainer({
   variant,
-  slot,
   className = "",
 }: {
   variant: Variant;
-  slot: string;
   className?: string;
 }) {
   const ref = useRef<HTMLModElement>(null);
+  const requested = useRef(false);
   useEffect(() => {
-    if (!ref.current || ref.current.getAttribute("data-adsbygoogle-status")) return;
-    try {
-      ((window as unknown as { adsbygoogle?: unknown[] }).adsbygoogle ||= []).push({});
-    } catch {
-      /* ad blocker or script not loaded */
-    }
+    const element = ref.current;
+    if (!element) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry?.isIntersecting || element.clientWidth === 0 || requested.current) return;
+      if (element.getAttribute("data-adsbygoogle-status")) return;
+      requested.current = true;
+      try {
+        ((window as unknown as { adsbygoogle?: unknown[] }).adsbygoogle ||= []).push({});
+      } catch {
+        /* ad blocker or script not loaded */
+      }
+      observer.disconnect();
+    });
+    observer.observe(element);
+    return () => observer.disconnect();
   }, []);
 
   return (
-    <aside aria-label="Advertisement" className={`w-full ${className}`}>
+    <div aria-label="Advertisement" className={`w-full ${className}`}>
       <div className="mb-2 text-center text-[10px] uppercase tracking-[0.28em] text-[var(--color-taupe)]">
         Advertisement
       </div>
@@ -39,13 +47,11 @@ export function AdContainer({
         <ins
           ref={ref}
           className={`adsbygoogle block ${SIZES[variant]}`}
-          style={{ display: "block" }}
           data-ad-client={PUBLISHER_ID}
-          data-ad-slot={slot}
-          data-ad-format={variant === "sidebar" ? "vertical" : "auto"}
+          data-ad-format="auto"
           data-full-width-responsive="true"
         />
       </div>
-    </aside>
+    </div>
   );
 }

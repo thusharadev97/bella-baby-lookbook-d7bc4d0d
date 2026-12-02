@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell } from "@/components/PageShell";
+import { DesktopAdSidebar } from "@/components/DesktopAdSidebar";
 import { MasonryGrid } from "@/components/MasonryGrid";
 import { FadeIn } from "@/components/FadeIn";
 import { posts, trending } from "@/data/posts";
@@ -56,10 +57,13 @@ function Trends() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1400px] px-6 pb-24 md:px-10">
+      <section className="mx-auto grid max-w-[1400px] gap-10 px-6 pb-24 md:px-10 xl:grid-cols-[minmax(0,1fr)_300px]">
+        <div className="min-w-0">
         <FadeIn>
           <MasonryGrid posts={filtered} />
         </FadeIn>
+        </div>
+        <DesktopAdSidebar />
       </section>
 
       <section className="border-t border-[var(--color-ink)]/10 py-20">

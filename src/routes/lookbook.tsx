@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell } from "@/components/PageShell";
+import { DesktopAdSidebar } from "@/components/DesktopAdSidebar";
 import { FadeIn } from "@/components/FadeIn";
 import { posts } from "@/data/posts";
 import { getSlugForPost } from "@/data/articles";
@@ -26,7 +27,8 @@ function Lookbook() {
         </h1>
       </section>
 
-      <section className="mx-auto max-w-[1600px] space-y-8 px-6 pb-24 md:px-10">
+      <div className="mx-auto grid max-w-[1600px] gap-10 px-6 pb-24 md:px-10 xl:grid-cols-[minmax(0,1fr)_300px]">
+      <section className="min-w-0 space-y-8">
         {posts.map((p, i) => {
           const flip = i % 2 === 1;
           const slug = getSlugForPost(p.id) ?? "";
@@ -61,6 +63,8 @@ function Lookbook() {
           );
         })}
       </section>
+      <DesktopAdSidebar />
+      </div>
     </PageShell>
   );
 }

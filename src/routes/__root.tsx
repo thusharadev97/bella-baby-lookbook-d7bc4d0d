@@ -109,11 +109,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     scripts: [
       {
-        src: "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2473507519700576",
-        async: true,
-        crossOrigin: "anonymous",
-      },
-      {
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
@@ -160,6 +155,17 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+
+  useEffect(() => {
+    // Auto ads can mutate the body before React hydrates; load once after hydration.
+    const src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2473507519700576";
+    if (document.head.querySelector(`script[src="${src}"]`)) return;
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = src;
+    script.crossOrigin = "anonymous";
+    document.head.appendChild(script);
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>

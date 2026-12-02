@@ -243,7 +243,7 @@ function BlogArticlePage() {
           <p className="mt-6 text-lg leading-relaxed text-[var(--color-ink)]/70">{post.excerpt}</p>
         )}
         </header>
-        <AdContainer variant="header" slot="1000000001" className="mt-10" />
+        <AdContainer variant="header" className="mt-10" />
 
         <FadeIn>
           <div className="mt-10 flex items-center gap-4 border-y border-[var(--color-ink)]/10 py-5">
@@ -327,7 +327,7 @@ function BlogArticlePage() {
           <p className="body">This story is being finished in the studio — check back shortly.</p>
         )}
 
-        <AdSenseSlot wordCount={wordCount} slot="1234567890" />
+        <AdSenseSlot wordCount={wordCount} />
 
         {faqs.length > 0 && (
           <>
