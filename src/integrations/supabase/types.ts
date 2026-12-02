@@ -20,7 +20,7 @@ export type Database = {
           author_email: string | null
           author_id: string
           author_name: string | null
-          backlinks: Json
+          backlinks: NonNullable<Json>
           body: string
           category: string
           cover_image_url: string | null
@@ -37,12 +37,13 @@ export type Database = {
           updated_at: string
           word_count: number
         }
+        ComputedFields: never
         Insert: {
           admin_notes?: string | null
           author_email?: string | null
           author_id: string
           author_name?: string | null
-          backlinks?: Json
+          backlinks?: NonNullable<Json>
           body: string
           category: string
           cover_image_url?: string | null
@@ -64,7 +65,7 @@ export type Database = {
           author_email?: string | null
           author_id?: string
           author_name?: string | null
-          backlinks?: Json
+          backlinks?: NonNullable<Json>
           body?: string
           category?: string
           cover_image_url?: string | null
@@ -90,6 +91,7 @@ export type Database = {
           id: string
           source: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -114,6 +116,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           bio?: string | null
@@ -144,6 +147,7 @@ export type Database = {
           subject: string
           submission_id: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
@@ -181,6 +185,7 @@ export type Database = {
           reviewer_id: string
           submission_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           decision: Database["public"]["Enums"]["submission_status"]
@@ -219,6 +224,7 @@ export type Database = {
           search_intent: string
           silhouette: string
         }
+        ComputedFields: never
         Insert: {
           aesthetic_tag: string
           color_palette: string
@@ -250,6 +256,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
