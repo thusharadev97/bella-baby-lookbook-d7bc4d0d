@@ -12,3 +12,6 @@
 - Keep AdSense placement markup in shared ad components; initialize only visible, nonzero-width slots to avoid hidden desktop placements failing on mobile.
 - Load the AdSense script once into the document head after hydration; Google auto ads otherwise mutate server-rendered markup before React attaches.
 - Record new database changes in the managed Drizzle migration journal; it tracks applied changes without replaying legacy migrations.
+- Apply canonical metadata to initialized leaf route heads through the shared URL helper; this prevents duplicate canonicals without changing article metadata.
+- Normalize known page aliases and production host variants in request middleware with 301 responses; leave assets, APIs, and unknown stories untouched.
+- Build journal recommendations only from resolvable published journal records; this prevents related links from creating crawl errors.

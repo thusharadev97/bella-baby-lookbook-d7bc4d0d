@@ -11,11 +11,12 @@ const aspectClass: Record<Post["aspect"], string> = {
 
 export function PostCard({ post }: { post: Post }) {
   const slug = getSlugForPost(post.id);
+  if (!slug) return null;
   return (
     <article className="group mb-8 break-inside-avoid">
       <Link
         to="/journal/$slug"
-        params={{ slug: slug ?? "" }}
+        params={{ slug }}
         className={`relative block overflow-hidden bg-[var(--color-ink)]/5 ${aspectClass[post.aspect]}`}
       >
         <img
@@ -37,7 +38,7 @@ export function PostCard({ post }: { post: Post }) {
         </div>
         <Link
           to="/journal/$slug"
-          params={{ slug: slug ?? "" }}
+          params={{ slug }}
           className="mt-3 block font-display text-2xl leading-tight text-[var(--color-ink)] transition-colors group-hover:text-[var(--color-taupe)]"
         >
           {post.title}
@@ -57,7 +58,7 @@ export function PostCard({ post }: { post: Post }) {
         </div>
         <Link
           to="/journal/$slug"
-          params={{ slug: slug ?? "" }}
+          params={{ slug }}
           className="mt-5 inline-block text-[10px] uppercase tracking-[0.28em] text-[var(--color-ink)] underline underline-offset-[6px] decoration-[var(--color-taupe)]/50 hover:decoration-[var(--color-ink)]"
         >
           Read the edit →

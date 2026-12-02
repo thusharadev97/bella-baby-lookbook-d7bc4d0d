@@ -9,14 +9,14 @@ export function Header() {
         </Link>
         <nav className="hidden md:flex space-x-6 text-sm font-medium text-gray-700">
           <Link to="/" className="hover:text-black">Home</Link>
-          <a href="#womens" className="hover:text-black">Women's Fashion</a>
-          <a href="#beauty" className="hover:text-black">Beauty & Skincare</a>
-          <a href="#baby" className="hover:text-black">Baby & Care</a>
-          <a href="#maternity" className="hover:text-black">Mom & Mini</a>
+          <Link to="/trends" className="hover:text-black">Women's Fashion</Link>
+          <Link to="/blog" className="hover:text-black">Beauty & Skincare</Link>
+          <Link to="/lookbook" className="hover:text-black">Baby & Care</Link>
+          <Link to="/magazine/$category" params={{ category: "mother-and-baby" }} className="hover:text-black">Mom & Mini</Link>
         </nav>
         <div className="flex items-center space-x-4">
           <Link
-            to="/contribute"
+            to="/write-for-us"
             className="text-sm bg-black text-white px-4 py-2 rounded-md hover:bg-gray-800 transition"
           >
             Become a Contributor

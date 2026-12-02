@@ -8,6 +8,18 @@ import { posts } from "@/data/posts";
 import { ArrowRight } from "lucide-react";
 
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Bella & Baby Lookbook — Fashion, Family & Style Journal" },
+      { name: "description", content: "Explore Bella & Baby's lookbook, fashion editorials, family style stories, and seasonal trend reports." },
+      { property: "og:title", content: "Bella & Baby Lookbook — Fashion, Family & Style Journal" },
+      { property: "og:description", content: "Explore fashion editorials, family style stories, and seasonal trend reports from Bella & Baby." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image", content: "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&h=630&q=80" },
+      { name: "twitter:image", content: "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&h=630&q=80" },
+    ],
+  }),
   component: Index,
 });
 

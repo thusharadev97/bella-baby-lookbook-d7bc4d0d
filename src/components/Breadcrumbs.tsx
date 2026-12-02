@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ChevronRight } from "lucide-react";
+import { canonicalUrl } from "@/lib/site-urls";
 
 export type Crumb = { label: string; to?: "/" | "/blog" | "/magazine" | "/trends" | "/lookbook" };
 
@@ -12,7 +13,7 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
       "@type": "ListItem",
       position: i + 1,
       name: c.label,
-      ...(c.to ? { item: `https://www.bellanbaby.shop${c.to === "/" ? "" : c.to}` } : {}),
+      ...(c.to ? { item: canonicalUrl(c.to) } : {}),
     })),
   };
   return (

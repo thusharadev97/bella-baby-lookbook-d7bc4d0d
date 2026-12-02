@@ -8,6 +8,7 @@ import { posts, type Post } from "@/data/posts";
 import type { Article } from "@/data/journalArticles";
 import founderAsset from "@/assets/founder.jpg.asset.json";
 import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
+import { relatedJournalArticles } from "@/lib/related-journal";
 
 export const Route = createFileRoute("/journal/$slug")({
   loader: ({ params }) => {
@@ -106,6 +107,7 @@ export const Route = createFileRoute("/journal/$slug")({
 function JournalArticle() {
   const { article, post } = Route.useLoaderData() as { article: Article; post: Post };
   const minutes = readingMinutes(article);
+  const related = relatedJournalArticles(post);
 
   const idx = posts.findIndex((p) => p.id === post.id);
   const prev = idx > 0 ? posts[idx - 1] : null;
@@ -346,6 +348,20 @@ function JournalArticle() {
           </div>
           <DesktopAdSidebar />
         </div>
+
+        <section aria-labelledby="related-articles" className="mx-auto max-w-[1200px] border-t border-border px-6 py-16 md:px-10">
+          <h2 id="related-articles" className="font-display text-3xl text-foreground">Related Articles</h2>
+          <ul className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {related.map(({ post: story, slug }) => (
+              <li key={story.id}>
+                <div className="eyebrow">{story.category}</div>
+                <Link to="/journal/$slug" params={{ slug }} className="mt-3 block font-display text-xl text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-muted-foreground">
+                  {story.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
 
         {/* Prev / Next */}
         <nav className="mx-auto max-w-[1200px] border-t border-[var(--color-ink)]/10 px-6 py-16 md:px-10">
