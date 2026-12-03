@@ -104,7 +104,7 @@ function ContributorStudio() {
           </div>
           <div className="flex items-center gap-5 text-[11px] uppercase tracking-[0.24em]">
             {access.data?.isStaff && (
-              <Link to="/admin" className="text-[var(--color-taupe)] hover:text-[var(--color-ink)]">
+              <Link to="/admin/editorial" className="text-[var(--color-taupe)] hover:text-[var(--color-ink)]">
                 Editorial queue →
               </Link>
             )}

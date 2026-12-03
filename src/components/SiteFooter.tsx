@@ -59,9 +59,9 @@ export function SiteFooter() {
           </div>
           <div className="mt-4 text-sm text-[var(--color-ink)]/80">
             <span className="block text-[10px] uppercase tracking-[0.24em] text-[var(--color-taupe)]">Domain Gateway</span>
-            <a href="https://www.bellanbaby.shop" className="hover:text-[var(--color-ink)]">
+            <Link to="/" className="hover:text-[var(--color-ink)]">
               www.bellanbaby.shop
-            </a>
+            </Link>
           </div>
         </div>
       </div>

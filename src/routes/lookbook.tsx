@@ -31,7 +31,8 @@ function Lookbook() {
       <section className="min-w-0 space-y-8">
         {posts.map((p, i) => {
           const flip = i % 2 === 1;
-          const slug = getSlugForPost(p.id) ?? "";
+          const slug = getSlugForPost(p.id);
+          if (!slug) return null;
           return (
             <FadeIn key={p.id}>
               <div className={`grid gap-6 md:grid-cols-12 md:gap-10 ${flip ? "md:[&>*:first-child]:order-2" : ""}`}>

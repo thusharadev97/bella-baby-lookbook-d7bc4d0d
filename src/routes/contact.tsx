@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell } from "@/components/PageShell";
 import { ContactForm } from "@/components/ContactForm";
 import { Mail, MapPin, Globe } from "lucide-react";
@@ -53,9 +53,9 @@ function Contact() {
             <div className="eyebrow">Online</div>
             <div className="mt-4 flex items-start gap-4">
               <Globe className="mt-1 h-5 w-5 text-[var(--color-taupe)]" />
-              <a href="https://www.bellanbaby.shop" className="font-display text-2xl text-[var(--color-ink)] hover:italic">
+              <Link to="/" className="font-display text-2xl text-[var(--color-ink)] hover:italic">
                 www.bellanbaby.shop
-              </a>
+              </Link>
             </div>
           </div>
         </div>

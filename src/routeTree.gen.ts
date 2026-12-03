@@ -33,7 +33,7 @@ import { Route as ContributeSubmitRouteImport } from './routes/contribute/submit
 import { Route as EditorialSlugRouteImport } from './routes/editorial.$slug'
 import { Route as EditorialWideLegTrousers2026RouteImport } from './routes/editorial.wide-leg-trousers-2026'
 import { Route as JournalSlugRouteImport } from './routes/journal.$slug'
-import { Route as MagazineCategoryRouteImport } from './routes/magazine.$category'
+import { Route as MagazineCategoryRouteImport } from './routes/magazine_.$category'
 import { Route as TrendsCountryRouteImport } from './routes/trends_.$country'
 import { Route as AuthenticatedAdminEditorialRouteImport } from './routes/_authenticated/admin_.editorial'
 import { Route as AuthenticatedContributorDashboardRouteImport } from './routes/_authenticated/contributor_.dashboard'
@@ -160,9 +160,9 @@ const JournalSlugRoute = JournalSlugRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const MagazineCategoryRoute = MagazineCategoryRouteImport.update({
-  id: '/$category',
-  path: '/$category',
-  getParentRoute: () => MagazineRoute,
+  id: '/magazine_/$category',
+  path: '/magazine/$category',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const TrendsCountryRoute = TrendsCountryRouteImport.update({
   id: '/trends_/$country',
@@ -190,7 +190,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/disclaimer': typeof DisclaimerRoute
   '/lookbook': typeof LookbookRoute
-  '/magazine': typeof MagazineRouteWithChildren
+  '/magazine': typeof MagazineRoute
   '/privacy': typeof PrivacyRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -219,7 +219,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/disclaimer': typeof DisclaimerRoute
   '/lookbook': typeof LookbookRoute
-  '/magazine': typeof MagazineRouteWithChildren
+  '/magazine': typeof MagazineRoute
   '/privacy': typeof PrivacyRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -250,7 +250,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/disclaimer': typeof DisclaimerRoute
   '/lookbook': typeof LookbookRoute
-  '/magazine': typeof MagazineRouteWithChildren
+  '/magazine': typeof MagazineRoute
   '/privacy': typeof PrivacyRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -265,7 +265,7 @@ export interface FileRoutesById {
   '/editorial/$slug': typeof EditorialSlugRoute
   '/editorial/wide-leg-trousers-2026': typeof EditorialWideLegTrousers2026Route
   '/journal/$slug': typeof JournalSlugRoute
-  '/magazine/$category': typeof MagazineCategoryRoute
+  '/magazine_/$category': typeof MagazineCategoryRoute
   '/trends_/$country': typeof TrendsCountryRoute
   '/contribute/': typeof ContributeIndexRoute
   '/_authenticated/admin_/editorial': typeof AuthenticatedAdminEditorialRoute
@@ -355,7 +355,7 @@ export interface FileRouteTypes {
     | '/editorial/$slug'
     | '/editorial/wide-leg-trousers-2026'
     | '/journal/$slug'
-    | '/magazine/$category'
+    | '/magazine_/$category'
     | '/trends_/$country'
     | '/contribute/'
     | '/_authenticated/admin_/editorial'
@@ -371,7 +371,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   DisclaimerRoute: typeof DisclaimerRoute
   LookbookRoute: typeof LookbookRoute
-  MagazineRoute: typeof MagazineRouteWithChildren
+  MagazineRoute: typeof MagazineRoute
   PrivacyRoute: typeof PrivacyRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -384,6 +384,7 @@ export interface RootRouteChildren {
   EditorialSlugRoute: typeof EditorialSlugRoute
   EditorialWideLegTrousers2026Route: typeof EditorialWideLegTrousers2026Route
   JournalSlugRoute: typeof JournalSlugRoute
+  MagazineCategoryRoute: typeof MagazineCategoryRoute
   TrendsCountryRoute: typeof TrendsCountryRoute
   ContributeIndexRoute: typeof ContributeIndexRoute
 }
@@ -558,12 +559,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof JournalSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/magazine/$category': {
-      id: '/magazine/$category'
-      path: '/$category'
+    '/magazine_/$category': {
+      id: '/magazine_/$category'
+      path: '/magazine/$category'
       fullPath: '/magazine/$category'
       preLoaderRoute: typeof MagazineCategoryRouteImport
-      parentRoute: typeof MagazineRoute
+      parentRoute: typeof rootRouteImport
     }
     '/trends_/$country': {
       id: '/trends_/$country'
@@ -607,18 +608,6 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
 const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
-interface MagazineRouteChildren {
-  MagazineCategoryRoute: typeof MagazineCategoryRoute
-}
-
-const MagazineRouteChildren: MagazineRouteChildren = {
-  MagazineCategoryRoute: MagazineCategoryRoute,
-}
-
-const MagazineRouteWithChildren = MagazineRoute._addFileChildren(
-  MagazineRouteChildren,
-)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
@@ -628,7 +617,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   DisclaimerRoute: DisclaimerRoute,
   LookbookRoute: LookbookRoute,
-  MagazineRoute: MagazineRouteWithChildren,
+  MagazineRoute: MagazineRoute,
   PrivacyRoute: PrivacyRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
@@ -641,6 +630,7 @@ const rootRouteChildren: RootRouteChildren = {
   EditorialSlugRoute: EditorialSlugRoute,
   EditorialWideLegTrousers2026Route: EditorialWideLegTrousers2026Route,
   JournalSlugRoute: JournalSlugRoute,
+  MagazineCategoryRoute: MagazineCategoryRoute,
   TrendsCountryRoute: TrendsCountryRoute,
   ContributeIndexRoute: ContributeIndexRoute,
 }

@@ -12,7 +12,7 @@ export function applyCanonicalHeads(route: AnyRoute): void {
   route.update({
     head: async (context) => {
       const head = await originalHead?.(context);
-      const path = route.fullPath.replace(/\$([^/]+)/g, (_match, key: string) => {
+      const path = route.fullPath.replace(/\$([^/]+)/g, (_match: string, key: string) => {
         const value: unknown = context.params[key];
         return typeof value === "string" ? encodeURIComponent(value) : "";
       });

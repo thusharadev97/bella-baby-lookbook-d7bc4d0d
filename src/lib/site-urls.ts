@@ -27,8 +27,8 @@ export function permanentRedirect(requestUrl: string): string | null {
   if (url.pathname.startsWith("/api/") || /\/[^/]*\.[^/]+$/.test(url.pathname)) return null;
   const path = cleanPath(url.pathname);
   const target = LEGACY_PATHS[path] ?? path;
-  const productionHost = url.hostname === "bellanbaby.shop" || url.hostname === "www.bellanbaby.shop";
-  const wrongOrigin = productionHost && url.origin !== SITE_ORIGIN;
-  if (target === url.pathname && !wrongOrigin) return null;
-  return `${productionHost ? SITE_ORIGIN : url.origin}${target}${url.search}`;
+  // Hosting owns the preferred-domain redirect. Sending www back to the apex
+  // here would loop while Vercel still sends the apex to www.
+  if (target === url.pathname) return null;
+  return `${url.origin}${target}${url.search}`;
 }

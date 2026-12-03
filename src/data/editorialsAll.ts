@@ -2,6 +2,7 @@
 // the original nine (editorials10.ts) plus the Fall 2026 authority batch
 // stored as data in editorials50.json.
 import batch from "./editorials50.json";
+import { cleanPath, LEGACY_PATHS } from "@/lib/site-urls";
 import {
   EDITORIALS,
   editorialWordCount,
@@ -14,10 +15,14 @@ const BATCH = batch as Editorial[];
 export const ALL_EDITORIALS: Editorial[] = [...BATCH, ...EDITORIALS];
 
 const KNOWN = new Set(ALL_EDITORIALS.map((e) => e.slug));
-const STATIC_PATHS = new Set(["/lookbook", "/about", "/trends", "/journal", "/contact"]);
+const STATIC_PATHS = new Set(["/lookbook", "/about", "/trends", "/contact"]);
 
 // Drop any suggested internal link that would resolve to a page we do not have.
 for (const e of ALL_EDITORIALS) {
+  e.internalLinks = e.internalLinks.map((link) => {
+    const path = cleanPath(link.futureSlug);
+    return { ...link, futureSlug: LEGACY_PATHS[path] ?? path };
+  });
   e.internalLinks = e.internalLinks.filter((l) => {
     if (STATIC_PATHS.has(l.futureSlug)) return true;
     const m = /^\/editorial\/(.+)$/.exec(l.futureSlug);

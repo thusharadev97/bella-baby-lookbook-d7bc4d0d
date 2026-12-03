@@ -18,7 +18,7 @@ const DESCRIPTION =
 export const Route = createFileRoute("/blog")({
   loader: async () => {
     const posts = await sanityClient.fetch<BlogPostSummary[]>(BLOG_LIST_QUERY);
-    return { posts: posts ?? [] };
+    return { posts: (posts ?? []).filter((post): post is BlogPostSummary & { slug: string } => typeof post.slug === "string" && post.slug.trim().length > 0) };
   },
   head: () => ({
     meta: [
@@ -104,7 +104,7 @@ function BlogIndexPage() {
               <FadeIn>
                 <Link
                   to="/blog/$slug"
-                  params={{ slug: lead.slug ?? "" }}
+                  params={{ slug: lead.slug }}
                   className="group mt-16 grid gap-8 border-t border-[var(--color-ink)]/10 pt-12 md:grid-cols-2 md:gap-14"
                 >
                   <div className="aspect-[4/3] overflow-hidden bg-[var(--color-ink)]/5">
@@ -144,7 +144,7 @@ function BlogIndexPage() {
                     <article className="group">
                       <Link
                         to="/blog/$slug"
-                        params={{ slug: post.slug ?? "" }}
+                        params={{ slug: post.slug }}
                         className="block aspect-[4/5] overflow-hidden bg-[var(--color-ink)]/5"
                       >
                         <img
@@ -161,7 +161,7 @@ function BlogIndexPage() {
                       </div>
                       <Link
                         to="/blog/$slug"
-                        params={{ slug: post.slug ?? "" }}
+                        params={{ slug: post.slug }}
                         className="mt-3 block font-display text-2xl leading-tight transition-colors group-hover:text-[var(--color-taupe)]"
                       >
                         {post.title}

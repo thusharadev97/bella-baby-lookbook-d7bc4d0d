@@ -4,7 +4,7 @@ import { FadeIn } from "@/components/FadeIn";
 import { EditorialImage } from "@/components/EditorialImage";
 import { MAGAZINE_CATEGORIES, categoryBySlug, storiesInCategory } from "@/data/magazine";
 
-export const Route = createFileRoute("/magazine/$category")({
+export const Route = createFileRoute("/magazine_/$category")({
   loader: ({ params }) => {
     const category = categoryBySlug(params.category);
     if (!category) throw notFound();
