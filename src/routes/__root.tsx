@@ -84,6 +84,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "description", content: "Bella & Baby — the US editorial lookbook for elite baby outfits, contemporary kids fashion, luxury nursery palettes, American summer edits, and premium streetwear for toddlers." },
       { name: "keywords", content: "elite baby outfits, contemporary kids fashion, luxury nursery palettes, American summer edits, premium streetwear for toddlers, kids lookbook, editorial baby style" },
       { name: "google-adsense-account", content: "ca-pub-2473507519700576" },
+      { name: "p:domain_verify", content: "ea57c87ba30cd34f251d8ec1242ffec9" },
       { name: "geo.region", content: "US" },
       { name: "geo.placename", content: "United States" },
       { name: "author", content: "Thushara Sanjeewa" },
